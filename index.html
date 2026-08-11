@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="Smart Travel Budget Planner PWA">
+
+    <title>WanderWise | Travel Budget Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">✈️</div>
+
+        <div>
+            <h2>WanderWise</h2>
+            <small>Travel Budget Planner</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#planner">Planner</a>
+        <a href="#expenses">Expenses</a>
+        <a href="#dashboard">Dashboard</a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleDarkMode()" id="themeBtn">
+        🌙
+    </button>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-left">
+
+        <span class="small-title">
+            ✨ SMART TRAVEL PLANNING
+        </span>
+
+        <h1>
+            Your journey.
+            <span>Your budget.</span>
+            Your adventure.
+        </h1>
+
+        <p>
+            Plan your trip, control your expenses and
+            travel without worrying about money.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#planner" class="main-btn">
+                Start Planning
+                <span>→</span>
+            </a>
+
+            <a href="#dashboard" class="outline-btn">
+                View Dashboard
+            </a>
+
+        </div>
+
+        <div class="hero-features">
+
+            <div>
+                <strong>100%</strong>
+                <small>Simple</small>
+            </div>
+
+            <div>
+                <strong>₹</strong>
+                <small>Budget Friendly</small>
+            </div>
+
+            <div>
+                <strong>24/7</strong>
+                <small>Access</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-right">
+
+        <div class="circle-design"></div>
+
+        <div class="travel-card card-a">
+
+            <span>🏨</span>
+
+            <div>
+                <b>Hotel</b>
+                <small>₹12,000</small>
+            </div>
+
+        </div>
+
+
+        <div class="travel-card card-b">
+
+            <span>🍕</span>
+
+            <div>
+                <b>Food</b>
+                <small>₹5,000</small>
+            </div>
+
+        </div>
+
+
+        <div class="travel-card card-c">
+
+            <span>🚗</span>
+
+            <div>
+                <b>Transport</b>
+                <small>₹8,000</small>
+            </div>
+
+        </div>
+
+
+        <div class="plane">
+            ✈️
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= PLANNER ================= -->
+
+<main>
+
+<section id="planner" class="section">
+
+    <div class="section-heading">
+
+        <span>01 — PLAN YOUR TRIP</span>
+
+        <h2>
+            Create your perfect travel plan
+        </h2>
+
+        <p>
+            Enter your trip details and we'll calculate
+            your budget instantly.
+        </p>
+
+    </div>
+
+
+    <div class="planner-container">
+
+        <!-- FORM -->
+
+        <div class="planner-card">
+
+            <div class="card-header">
+
+                <div class="header-icon">
+                    🌍
+                </div>
+
+                <div>
+                    <h3>Trip Information</h3>
+                    <p>Where are you going?</p>
+                </div>
+
+            </div>
+
+
+            <div class="input-box">
+
+                <label>
+                    📍 Destination
+                </label>
+
+                <input
+                    type="text"
+                    id="destination"
+                    placeholder="Example: Dubai"
+                >
+
+            </div>
+
+
+            <div class="two-inputs">
+
+                <div class="input-box">
+
+                    <label>
+                        📅 Number of Days
+                    </label>
+
+                    <input
+                        type="number"
+                        id="days"
+                        min="1"
+                        placeholder="5"
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>
+                        💰 Total Budget
+                    </label>
+
+                    <input
+                        type="number"
+                        id="budget"
+                        min="1"
+                        placeholder="50000"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="calculate-btn"
+                onclick="calculateBudget()">
+
+                Calculate My Budget
+
+                <span>→</span>
+
+            </button>
+
+
+            <div
+                class="error-message"
+                id="errorMessage">
+            </div>
+
+        </div>
+
+
+
+        <!-- QUICK SUMMARY -->
+
+        <div class="quick-card">
+
+            <div class="quick-top">
+
+                <div>
+
+                    <small>YOUR TOTAL BUDGET</small>
+
+                    <h2>
+                        ₹<span id="quickBudget">0</span>
+                    </h2>
+
+                </div>
+
+                <div class="wallet">
+                    💳
+                </div>
+
+            </div>
+
+
+            <div class="quick-circle">
+
+                <div>
+
+                    <strong id="quickPercent">
+                        0%
+                    </strong>
+
+                    <small>
+                        Used
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-bottom">
+
+                <div>
+                    <small>Spent</small>
+                    <strong id="quickSpent">₹0</strong>
+                </div>
+
+                <div>
+                    <small>Remaining</small>
+                    <strong id="quickRemaining">₹0</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= EXPENSES ================= -->
+
+<section id="expenses" class="section">
+
+    <div class="section-heading">
+
+        <span>02 — EXPENSES</span>
+
+        <h2>
+            Plan where your money goes
+        </h2>
+
+        <p>
+            Add your expected expenses below.
+        </p>
+
+    </div>
+
+
+    <div class="expense-grid">
+
+
+        <!-- HOTEL -->
+
+        <div class="expense-card blue-card">
+
+            <div class="expense-number">
+                01
+            </div>
+
+            <div class="expense-icon">
+                🏨
+            </div>
+
+            <h3>Accommodation</h3>
+
+            <p>
+                Hotels, resorts & stays
+            </p>
+
+            <div class="amount-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="hotel"
+                    value="0"
+                    min="0"
+                    oninput="updateBudget()"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FOOD -->
+
+        <div class="expense-card yellow-card">
+
+            <div class="expense-number">
+                02
+            </div>
+
+            <div class="expense-icon">
+                🍽️
+            </div>
+
+            <h3>Food & Dining</h3>
+
+            <p>
+                Meals, snacks & drinks
+            </p>
+
+            <div class="amount-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="food"
+                    value="0"
+                    min="0"
+                    oninput="updateBudget()"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TRANSPORT -->
+
+        <div class="expense-card green-card">
+
+            <div class="expense-number">
+                03
+            </div>
+
+            <div class="expense-icon">
+                🚗
+            </div>
+
+            <h3>Transportation</h3>
+
+            <p>
+                Flights, taxi & local travel
+            </p>
+
+            <div class="amount-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="transport"
+                    value="0"
+                    min="0"
+                    oninput="updateBudget()"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SHOPPING -->
+
+        <div class="expense-card purple-card">
+
+            <div class="expense-number">
+                04
+            </div>
+
+            <div class="expense-icon">
+                🛍️
+            </div>
+
+            <h3>Shopping & Fun</h3>
+
+            <p>
+                Shopping & activities
+            </p>
+
+            <div class="amount-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="shopping"
+                    value="0"
+                    min="0"
+                    oninput="updateBudget()"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CUSTOM EXPENSE -->
+
+    <div class="custom-expense">
+
+        <div>
+            <span class="custom-icon">➕</span>
+
+            <div>
+                <h3>Other Expenses</h3>
+                <p>Enter any additional travel expenses</p>
+            </div>
+        </div>
+
+        <div class="amount-input">
+
+            <span>₹</span>
+
+            <input
+                type="number"
+                id="other"
+                value="0"
+                min="0"
+                oninput="updateBudget()"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard" class="section">
+
+    <div class="section-heading">
+
+        <span>03 — LIVE DASHBOARD</span>
+
+        <h2>
+            Your travel budget at a glance
+        </h2>
+
+        <p>
+            Your numbers update automatically as you enter expenses.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard">
+
+
+        <!-- TOP STATS -->
+
+        <div class="stats">
+
+
+            <div class="stat total">
+
+                <div class="stat-icon">
+                    💰
+                </div>
+
+                <div>
+                    <small>Total Budget</small>
+
+                    <h3>
+                        ₹<span id="totalBudget">0</span>
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat spent">
+
+                <div class="stat-icon">
+                    💸
+                </div>
+
+                <div>
+                    <small>Total Spent</small>
+
+                    <h3>
+                        ₹<span id="totalSpent">0</span>
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat remaining">
+
+                <div class="stat-icon">
+                    💵
+                </div>
+
+                <div>
+                    <small>Remaining</small>
+
+                    <h3>
+                        ₹<span id="remaining">0</span>
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat daily">
+
+                <div class="stat-icon">
+                    📆
+                </div>
+
+                <div>
+                    <small>Daily Budget</small>
+
+                    <h3>
+                        ₹<span id="dailyBudget">0</span>
+                    </h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- BUDGET PROGRESS -->
+
+        <div class="budget-progress">
+
+            <div class="progress-header">
+
+                <div>
+                    <h3>Budget Usage</h3>
+
+                    <p id="budgetMessage">
+                        Enter your trip details to begin.
+                    </p>
+                </div>
+
+                <strong>
+                    <span id="percentage">0</span>%
+                </strong>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div
+                    id="progress"
+                    class="progress">
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- BREAKDOWN -->
+
+        <div class="breakdown">
+
+            <div class="breakdown-left">
+
+                <h3>Expense Breakdown</h3>
+
+                <div class="breakdown-item">
+
+                    <span>
+                        🏨 Hotel
+                    </span>
+
+                    <strong id="hotelResult">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="breakdown-item">
+
+                    <span>
+                        🍽️ Food
+                    </span>
+
+                    <strong id="foodResult">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="breakdown-item">
+
+                    <span>
+                        🚗 Transport
+                    </span>
+
+                    <strong id="transportResult">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="breakdown-item">
+
+                    <span>
+                        🛍️ Shopping
+                    </span>
+
+                    <strong id="shoppingResult">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="breakdown-item">
+
+                    <span>
+                        ➕ Other
+                    </span>
+
+                    <strong id="otherResult">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="advice-card">
+
+                <div class="advice-icon">
+                    💡
+                </div>
+
+                <h3>
+                    Smart Travel Tip
+                </h3>
+
+                <p id="advice">
+                    Keep your expenses below your
+                    planned budget for a stress-free trip.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULT MESSAGE -->
+
+        <div
+            class="result-message"
+            id="resultMessage">
+
+            ✈️ Enter your details and calculate your budget.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= SAVED TRIPS ================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <span>04 — SAVED TRIPS</span>
+
+        <h2>
+            Your travel history
+        </h2>
+
+        <p>
+            Save your trips and access them anytime.
+        </p>
+
+    </div>
+
+
+    <div class="save-box">
+
+        <div>
+
+            <div class="save-icon">
+                💾
+            </div>
+
+            <div>
+
+                <h3>
+                    Save your current trip
+                </h3>
+
+                <p>
+                    Your trip will be stored on this device.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="save-btn"
+            onclick="saveTrip()">
+
+            Save Trip
+
+        </button>
+
+    </div>
+
+
+    <div id="tripHistory">
+
+        <div class="empty-history">
+
+            <span>🧳</span>
+
+            <h3>No saved trips</h3>
+
+            <p>
+                Your saved journeys will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        ✈️ WanderWise
+    </div>
+
+    <p>
+        Plan smarter. Travel farther. Enjoy more.
+    </p>
+
+    <div class="footer-line"></div>
+
+    <small>
+        © 2026 WanderWise Travel Budget Planner
+    </small>
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+
+<!-- SERVICE WORKER -->
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker
+            .register("./service-worker.js")
+            .then(() => {
+                console.log("PWA Ready");
+            })
+            .catch(error => {
+                console.log("Service Worker Error:", error);
+            });
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+</body>
+</html>

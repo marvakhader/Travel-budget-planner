@@ -1,0 +1,10 @@
+{
+    "name": "WanderWise Travel Budget Planner",
+    "short_name": "WanderWise",
+    "description": "A professional travel budget planning Progressive Web App",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#f6f8fc",
+    "theme_color": "#4f46e5",
+    "orientation": "portrait"
+}
